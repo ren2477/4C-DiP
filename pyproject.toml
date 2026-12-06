@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fourcdip"
+version = "0.1.0"
+description = "Low-distortion repair of discrete orientation reversals in dense deformation fields"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [{name = "4C-DiP authors"}]
+dependencies = [
+  "numpy>=1.24,<3",
+  "scipy>=1.10,<2",
+  "torch>=2.1,<3",
+  "SimpleITK>=2.3,<3",
+  "nibabel>=5.1,<6",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<9"]
+
+[project.scripts]
+fourcdip = "fourcdip.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ren2477/4C-DiP"
+Issues = "https://github.com/ren2477/4C-DiP/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "src/fourcdip/_vendor/digital_diffeomorphism/LICENSE.md"]
+
+[tool.setuptools.package-data]
+"fourcdip._vendor.digital_diffeomorphism" = ["LICENSE.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

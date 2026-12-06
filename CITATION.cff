@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this implementation, please cite the 4C-DiP paper and the ten-stencil work listed in README.md."
+title: "4C-DiP: Low-Distortion Repair of Discrete Orientation Reversals in Dense Deformation Fields"
+type: software
+version: 0.1.0
+date-released: 2026-12-06
+license: GPL-3.0-only
+repository-code: "https://github.com/ren2477/4C-DiP"
+authors:
+  - family-names: Ren
+    given-names: Zijian
+  - family-names: Zhang
+    given-names: Qiongwen
+  - family-names: Wang
+    given-names: Weijie
+  - family-names: Zhang
+    given-names: Yafei
+  - family-names: Ma
+    given-names: Mingrui
+
