@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "paper_items": [
+    "Table 3",
+    "Table 6",
+    "Fig. 4"
+  ],
+  "aggregation_status": "Final verified numerical summary, including failure-only QP replacements.",
+  "job_counts": {
+    "complete_pipeline": 44,
+    "matched_per_backend": 44,
+    "matched_backends": 3,
+    "matched_jobs": 132,
+    "total_jobs": 176
+  },
+  "distinct_input_counts": {
+    "MM-WHS20": 20,
+    "ACDC-TM15": 15,
+    "LPBA9": 9,
+    "total": 44
+  },
+  "attempt_provenance": {
+    "original_certified_successes_retained": 172,
+    "original_local_qp_failures": 4,
+    "failure_only_qp_replacements": 4,
+    "replacement_counts_by_cohort": {
+      "MM-WHS20": 2,
+      "ACDC-TM15": 2
+    },
+    "final_complete_jobs": 176,
+    "final_failed_jobs": 0,
+    "same_frozen_sources": true,
+    "same_hardware": true,
+    "same_initializers_support_targets": true,
+    "original_attempts_preserved_in_internal_archive": true,
+    "interpretation": "Only four failed local-QP jobs use the rank-aware residual-recovery revision. Other successes retain the original measured backend and timing. A fresh all-jobs revised-backend run would be a new experiment."
+  },
+  "local_qp_backends": {
+    "original": {
+      "sha256": "9227074ae4e0621d27268de864e79deb45faca2396a5d42ae524546f6132ef6f",
+      "description": "OSQP 1.1.3 with external SLSQP/NNLS/CVXOPT residual polishing"
+    },
+    "failure_only_replacements": {
+      "sha256": "f3ff051b96c380e7ef6a64d8e5561341a00591c25debfbb814d2101c393dd4c6",
+      "description": "Same outer schedule with failure-only rank-aware external residual recovery"
+    }
+  },
+  "environment": {
+    "cpu": "AMD EPYC 7542",
+    "gpu": "RTX 4090",
+    "computation_threads": 4,
+    "container_RAM_limit_GiB": 24,
+    "pytorch": "2.7.1",
+    "cuda": "12.6",
+    "runtime_scope": "Fresh process startup, I/O, repair stages and independent verification; excludes upstream registration, transfer, preflight hashing and environment discovery."
+  },
+  "source_content_hashes": {
+    "final_aggregate": "e41f6a8df4881f7e90b857cd2af06b543e01a2654eb2dd8e0c9d3482dbb3cedd",
+    "figure4_original_numeric_csv": "71eead7675c8c049caf8bf44447927cf73798bc9e7ddb7c186422c9c1575d164",
+    "figure4_original_statistics_json": "a7f720ba6a15e53b478d7b2ca4a3fd4fa4b4a9f285af6c6bd64b1784847209a3"
+  },
+  "release_scope": {
+    "medical_images": false,
+    "segmentations": false,
+    "patient_derived_displacement_arrays": false,
+    "original_historical_58_inputs_available_claim": false,
+    "all_historical_end_to_end_reproduction_claim": false,
+    "anonymous_figure4_pairs": 35,
+    "included_aggregate_groups": 12
+  },
+  "notes": [
+    "176 denotes jobs on 44 distinct input fields; subjects can also recur across upstream methods in the broader paper audit.",
+    "Fig. 4 retains original evaluation provenance; its tiny floating-point differences from new performance-run aggregates are not replacements for a common evaluation protocol.",
+    "Source hashes identify internal numeric evidence without exposing source locations or supplying withheld arrays."
+  ]
+}

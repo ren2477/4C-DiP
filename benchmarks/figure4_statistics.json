@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "unit": "grid voxels",
+  "test": "Paired one-sided Wilcoxon signed-rank, final < initializer, exact p; two predeclared cohort tests, no adjustment.",
+  "case_index_scope": "Anonymous pair index within this export only; no mapping to external records.",
+  "groups": {
+    "MM-WHS20": {
+      "n": 20,
+      "improved_cases": 20,
+      "mean_initial_rmse_voxels": 0.01146368158336152,
+      "mean_final_rmse_voxels": 0.0033096994891324825,
+      "mean_per_case_reduction_percent": 64.55393751778657,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p_one_sided": 9.5367431640625e-07
+    },
+    "ACDC-TM15": {
+      "n": 15,
+      "improved_cases": 15,
+      "mean_initial_rmse_voxels": 0.0023813923302043673,
+      "mean_final_rmse_voxels": 0.0018193353380634035,
+      "mean_per_case_reduction_percent": 19.589798136435054,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p_one_sided": 3.0517578125e-05
+    }
+  }
+}

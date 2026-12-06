@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "scope": "Cohort aggregates for paper Tables 3 and 6; 44 complete repair jobs and 132 repeated matched solver jobs, not 176 distinct cases.",
+  "units": {
+    "rmse_voxels": "grid voxels, componentwise root mean square",
+    "mean_seconds": "seconds, complete fresh-process job wall time",
+    "stage_means_seconds": "seconds, mean fresh stage-process wall time",
+    "peak_RAM_GiB": "GiB, cohort maximum of stage-process RSS peaks",
+    "peak_CUDA_allocated_GiB": "GiB, cohort maximum of CUDA allocator stage-process peaks; excludes driver/context",
+    "mean_per_case_reduction_percent": "percent, mean of per-case initializer-to-final RMSE reduction",
+    "cycles_range": "[minimum, maximum] executed cycles"
+  },
+  "budget": {
+    "pipeline": {
+      "maximum_cycles": 12,
+      "objective_tolerance": 1e-10,
+      "relative_objective_tolerance": 1e-06
+    },
+    "matched": {
+      "maximum_cycles": 8,
+      "objective_tolerance": 0,
+      "relative_objective_tolerance": 0
+    }
+  },
+  "groups": [
+    {
+      "cohort": "MM-WHS20",
+      "kind": "pipeline",
+      "backend": null,
+      "planned": 20,
+      "certified": 20,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 20,
+      "rmse_voxels": 0.003309699514473849,
+      "mean_seconds": 355.14356751595005,
+      "peak_RAM_GiB": 2.196063995361328,
+      "peak_CUDA_allocated_GiB": 1.0187506675720215,
+      "cycles_median": 9.0,
+      "cycles_range": [
+        4,
+        12
+      ],
+      "mean_initializer_rmse_voxels": 0.01146368158336152,
+      "mean_per_case_reduction_percent": 64.55393975707955,
+      "stage_means_seconds": {
+        "anchor": 40.07697236544991,
+        "free_vector": 34.46021326175014,
+        "refinement": 276.7198216943003,
+        "verification": 3.706816299649836
+      }
+    },
+    {
+      "cohort": "ACDC-TM15",
+      "kind": "pipeline",
+      "backend": null,
+      "planned": 15,
+      "certified": 15,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 15,
+      "rmse_voxels": 0.0018193353360687564,
+      "mean_seconds": 547.1239466290668,
+      "peak_RAM_GiB": 3.0559921264648438,
+      "peak_CUDA_allocated_GiB": 2.6742143630981445,
+      "cycles_median": 8,
+      "cycles_range": [
+        4,
+        12
+      ],
+      "mean_initializer_rmse_voxels": 0.0023813923302043673,
+      "mean_per_case_reduction_percent": 19.589799027772624,
+      "stage_means_seconds": {
+        "anchor": 68.02109957719998,
+        "free_vector": 66.83988211340014,
+        "refinement": 406.6070006678002,
+        "verification": 5.432863820268055
+      }
+    },
+    {
+      "cohort": "LPBA9",
+      "kind": "pipeline",
+      "backend": null,
+      "planned": 9,
+      "certified": 9,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 9,
+      "rmse_voxels": 0.0005265859819764962,
+      "mean_seconds": 460.6489944175559,
+      "peak_RAM_GiB": 5.13134765625,
+      "peak_CUDA_allocated_GiB": 3.153369426727295,
+      "cycles_median": 8,
+      "cycles_range": [
+        7,
+        12
+      ],
+      "mean_initializer_rmse_voxels": 0.0015516307110032442,
+      "mean_per_case_reduction_percent": 66.14487844457778,
+      "stage_means_seconds": {
+        "anchor": 58.49501665855779,
+        "refinement": 387.9586769043324,
+        "verification": 13.921745936888733
+      }
+    },
+    {
+      "cohort": "MM-WHS20",
+      "kind": "matched",
+      "backend": "four",
+      "planned": 20,
+      "certified": 20,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 20,
+      "rmse_voxels": 0.0033116335859118395,
+      "mean_seconds": 208.6305713634989,
+      "peak_RAM_GiB": 2.0658187866210938,
+      "peak_CUDA_allocated_GiB": 0.9242539405822754,
+      "cycles_median": 8.0,
+      "cycles_range": [
+        4,
+        8
+      ]
+    },
+    {
+      "cohort": "MM-WHS20",
+      "kind": "matched",
+      "backend": "eight",
+      "planned": 20,
+      "certified": 20,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 20,
+      "rmse_voxels": 0.0034551437058019125,
+      "mean_seconds": 302.0974587060995,
+      "peak_RAM_GiB": 2.039386749267578,
+      "peak_CUDA_allocated_GiB": 0.513857364654541,
+      "cycles_median": 8.0,
+      "cycles_range": [
+        2,
+        8
+      ]
+    },
+    {
+      "cohort": "MM-WHS20",
+      "kind": "matched",
+      "backend": "local_qp",
+      "planned": 20,
+      "certified": 20,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 20,
+      "rmse_voxels": 0.0033116335361985986,
+      "mean_seconds": 58.716356855100095,
+      "peak_RAM_GiB": 2.1302413940429688,
+      "peak_CUDA_allocated_GiB": 0.658928394317627,
+      "cycles_median": 8.0,
+      "cycles_range": [
+        4,
+        8
+      ]
+    },
+    {
+      "cohort": "ACDC-TM15",
+      "kind": "matched",
+      "backend": "four",
+      "planned": 15,
+      "certified": 15,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 15,
+      "rmse_voxels": 0.0018215257919692142,
+      "mean_seconds": 322.4250679355338,
+      "peak_RAM_GiB": 2.869609832763672,
+      "peak_CUDA_allocated_GiB": 0.46692800521850586,
+      "cycles_median": 8,
+      "cycles_range": [
+        8,
+        8
+      ]
+    },
+    {
+      "cohort": "ACDC-TM15",
+      "kind": "matched",
+      "backend": "eight",
+      "planned": 15,
+      "certified": 15,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 15,
+      "rmse_voxels": 0.0018327063695181341,
+      "mean_seconds": 428.7000751248003,
+      "peak_RAM_GiB": 2.8108901977539062,
+      "peak_CUDA_allocated_GiB": 0.4668278694152832,
+      "cycles_median": 8,
+      "cycles_range": [
+        8,
+        8
+      ]
+    },
+    {
+      "cohort": "ACDC-TM15",
+      "kind": "matched",
+      "backend": "local_qp",
+      "planned": 15,
+      "certified": 15,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 15,
+      "rmse_voxels": 0.0018215244009106893,
+      "mean_seconds": 60.25208629939928,
+      "peak_RAM_GiB": 2.8647193908691406,
+      "peak_CUDA_allocated_GiB": 0.46692800521850586,
+      "cycles_median": 8,
+      "cycles_range": [
+        7,
+        8
+      ]
+    },
+    {
+      "cohort": "LPBA9",
+      "kind": "matched",
+      "backend": "four",
+      "planned": 9,
+      "certified": 9,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 9,
+      "rmse_voxels": 0.0005265882711521157,
+      "mean_seconds": 372.69749830899997,
+      "peak_RAM_GiB": 5.107891082763672,
+      "peak_CUDA_allocated_GiB": 1.169936180114746,
+      "cycles_median": 8,
+      "cycles_range": [
+        8,
+        8
+      ]
+    },
+    {
+      "cohort": "LPBA9",
+      "kind": "matched",
+      "backend": "eight",
+      "planned": 9,
+      "certified": 9,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 9,
+      "rmse_voxels": 0.0005271388802212685,
+      "mean_seconds": 481.9324721466676,
+      "peak_RAM_GiB": 5.126556396484375,
+      "peak_CUDA_allocated_GiB": 1.155013084411621,
+      "cycles_median": 8,
+      "cycles_range": [
+        8,
+        8
+      ]
+    },
+    {
+      "cohort": "LPBA9",
+      "kind": "matched",
+      "backend": "local_qp",
+      "planned": 9,
+      "certified": 9,
+      "failed": 0,
+      "complete_cohort": true,
+      "successful_subset_n": 9,
+      "rmse_voxels": 0.0005265882792384007,
+      "mean_seconds": 250.62652367877874,
+      "peak_RAM_GiB": 5.112865447998047,
+      "peak_CUDA_allocated_GiB": 1.169936180114746,
+      "cycles_median": 8,
+      "cycles_range": [
+        8,
+        8
+      ]
+    }
+  ]
+}
