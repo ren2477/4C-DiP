@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "description": "Final paper profiles, not historical low-level parser defaults; human-readable configuration record, not a --config CLI interface.",
+  "array_contract": {
+    "shape": "Z,Y,X,3",
+    "spatial_axis_order": [
+      "z",
+      "y",
+      "x"
+    ],
+    "component_order": [
+      "z",
+      "y",
+      "x"
+    ],
+    "displacement_unit": "grid voxels",
+    "storage_dtype": "float32",
+    "independent_evaluation_dtype": "float64",
+    "mapping": "phi(q)=q+u(q)"
+  },
+  "determinant_contract": {
+    "quantity": "raw signed triple product",
+    "axial_identity_value": 1,
+    "diagonal_identity_value": 2,
+    "reporting_floor": 0.01,
+    "free_vector_search_margin": 0.002,
+    "internal_lift": 0.00015,
+    "normal_internal_floor": 0.01015
+  },
+  "hildreth_recovery": {
+    "initial_dual_sweeps": 120,
+    "maximum_recovery_sweeps": 960,
+    "scope": "Frozen local backend recovery; a no-active-recovery stress control is distinct."
+  },
+  "initialization": {
+    "optional_archived_log_domain_anchor_used_in_complete_benchmark": false,
+    "gaussian_candidate_sigmas": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "identity_candidate": true
+  },
+  "cohorts": {
+    "MM-WHS20": {
+      "preset": "mmwhs",
+      "benchmark_case_count": 20,
+      "full_pipeline_stages": [
+        {
+          "name": "anchor",
+          "parameters": {
+            "detj_floor": 0.01,
+            "dilation_iterations": 1,
+            "weight_sigma": 1.0,
+            "active_step": 0.05,
+            "max_iterations": 200,
+            "certificate_refinement_steps": 12,
+            "gaussian_sigmas": "0.5,0.75,1,1.5,2,3,4,5,8"
+          }
+        },
+        {
+          "name": "free_vector",
+          "parameters": {
+            "detj_floor": 0.01,
+            "search_margin": 0.002,
+            "iterations": 200,
+            "learning_rate": 0.001,
+            "barrier_weight": 100000.0,
+            "smooth_weight": 0.04,
+            "support_dilation": 2,
+            "active_threshold": 0.0001,
+            "evaluation_interval": 5
+          }
+        },
+        {
+          "name": "refinement",
+          "parameters": {
+            "detj_floor": 0.01015,
+            "reporting_floor": 0.01,
+            "smooth_weight": 0.04,
+            "cycles": 12,
+            "dual_sweeps": 120,
+            "primal_tolerance": 1e-12,
+            "dual_tolerance": 1e-10,
+            "kkt_tolerance": 1e-08,
+            "envelope_budget": 1e-09,
+            "optimization_certificate_tolerance": 1e-10,
+            "support_dilation": 2,
+            "active_threshold": 0.0001,
+            "color_scheme": "four",
+            "certificate_granularity": "cycle",
+            "objective_tolerance": 1e-10,
+            "relative_objective_tolerance": 1e-06,
+            "device": "cuda"
+          }
+        }
+      ],
+      "matched_common_parameters": {
+        "detj_floor": 0.01015,
+        "reporting_floor": 0.01,
+        "smooth_weight": 0.04,
+        "cycles": 8,
+        "dual_sweeps": 120,
+        "primal_tolerance": 1e-12,
+        "dual_tolerance": 1e-10,
+        "kkt_tolerance": 1e-08,
+        "envelope_budget": 1e-09,
+        "optimization_certificate_tolerance": 1e-10,
+        "support_dilation": 2,
+        "active_threshold": 0.0001,
+        "color_scheme": "four",
+        "certificate_granularity": "cycle",
+        "objective_tolerance": 0,
+        "relative_objective_tolerance": 0,
+        "device": "cuda"
+      },
+      "matched_backends": {
+        "four": {
+          "color_scheme": "four",
+          "backend": "hildreth"
+        },
+        "eight": {
+          "color_scheme": "eight",
+          "backend": "hildreth"
+        },
+        "local_qp": {
+          "color_scheme": "four",
+          "backend": "external_qp"
+        }
+      }
+    },
+    "ACDC-TM15": {
+      "preset": "acdc",
+      "benchmark_case_count": 15,
+      "full_pipeline_stages": [
+        {
+          "name": "anchor",
+          "parameters": {
+            "detj_floor": 0.01,
+            "dilation_iterations": 1,
+            "weight_sigma": 1.0,
+            "active_step": 0.05,
+            "max_iterations": 300,
+            "certificate_refinement_steps": 12,
+            "component_prune_passes": 0,
+            "component_prune_threshold": 0.001,
+            "component_prune_refinement_steps": 6,
+            "edge_aware_strength": 0.0,
+            "edge_aware_floor": 0.1,
+            "gaussian_sigmas": "0.5,0.75,1,1.5,2,3,4,5,8"
+          }
+        },
+        {
+          "name": "free_vector",
+          "parameters": {
+            "detj_floor": 0.01,
+            "search_margin": 0.002,
+            "iterations": 200,
+            "learning_rate": 0.001,
+            "barrier_weight": 100000.0,
+            "smooth_weight": 0.04,
+            "support_dilation": 2,
+            "active_threshold": 0.0001,
+            "evaluation_interval": 5
+          }
+        },
+        {
+          "name": "refinement",
+          "parameters": {
+            "detj_floor": 0.01015,
+            "reporting_floor": 0.01,
+            "smooth_weight": 0.04,
+            "cycles": 12,
+            "dual_sweeps": 120,
+            "primal_tolerance": 1e-12,
+            "dual_tolerance": 1e-10,
+            "kkt_tolerance": 1e-07,
+            "envelope_budget": 1e-09,
+            "optimization_certificate_tolerance": 1e-10,
+            "support_dilation": 2,
+            "active_threshold": 0.0001,
+            "color_scheme": "four",
+            "certificate_granularity": "cycle",
+            "objective_tolerance": 1e-10,
+            "relative_objective_tolerance": 1e-06,
+            "device": "cuda"
+          }
+        }
+      ],
+      "matched_common_parameters": {
+        "detj_floor": 0.01015,
+        "reporting_floor": 0.01,
+        "smooth_weight": 0.04,
+        "cycles": 8,
+        "dual_sweeps": 120,
+        "primal_tolerance": 1e-12,
+        "dual_tolerance": 1e-10,
+        "kkt_tolerance": 1e-07,
+        "envelope_budget": 1e-09,
+        "optimization_certificate_tolerance": 1e-10,
+        "support_dilation": 2,
+        "active_threshold": 0.0001,
+        "color_scheme": "four",
+        "certificate_granularity": "cycle",
+        "objective_tolerance": 0,
+        "relative_objective_tolerance": 0,
+        "device": "cuda"
+      },
+      "matched_backends": {
+        "four": {
+          "color_scheme": "four",
+          "backend": "hildreth"
+        },
+        "eight": {
+          "color_scheme": "eight",
+          "backend": "hildreth"
+        },
+        "local_qp": {
+          "color_scheme": "four",
+          "backend": "external_qp"
+        }
+      }
+    },
+    "LPBA9": {
+      "preset": "lpba",
+      "benchmark_case_count": 9,
+      "full_pipeline_stages": [
+        {
+          "name": "anchor",
+          "parameters": {
+            "detj_floor": 0.01015,
+            "dilation_iterations": 1,
+            "weight_sigma": 1.0,
+            "active_step": 0.05,
+            "max_iterations": 200,
+            "certificate_refinement_steps": 12,
+            "component_prune_passes": 0,
+            "component_prune_threshold": 0.001,
+            "component_prune_refinement_steps": 6,
+            "edge_aware_strength": 0.0,
+            "edge_aware_floor": 0.1,
+            "gaussian_sigmas": "0.5,0.75,1,1.5,2,3,4,5,8",
+            "certificate_device": "cuda",
+            "certificate_search_margin": 0.0,
+            "certificate_cpu_tail_voxels": 0
+          }
+        },
+        {
+          "name": "refinement",
+          "parameters": {
+            "detj_floor": 0.01015,
+            "reporting_floor": 0.01,
+            "smooth_weight": 0.04,
+            "cycles": 12,
+            "dual_sweeps": 120,
+            "primal_tolerance": 1e-12,
+            "dual_tolerance": 1e-10,
+            "kkt_tolerance": 1e-08,
+            "envelope_budget": 1e-09,
+            "optimization_certificate_tolerance": 1e-10,
+            "support_dilation": 2,
+            "active_threshold": 0.0001,
+            "color_scheme": "four",
+            "certificate_granularity": "cycle",
+            "objective_tolerance": 1e-10,
+            "relative_objective_tolerance": 1e-06,
+            "device": "cuda"
+          }
+        }
+      ],
+      "matched_common_parameters": {
+        "detj_floor": 0.01015,
+        "reporting_floor": 0.01,
+        "smooth_weight": 0.04,
+        "cycles": 8,
+        "dual_sweeps": 120,
+        "primal_tolerance": 1e-12,
+        "dual_tolerance": 1e-10,
+        "kkt_tolerance": 1e-08,
+        "envelope_budget": 1e-09,
+        "optimization_certificate_tolerance": 1e-10,
+        "support_dilation": 2,
+        "active_threshold": 0.0001,
+        "color_scheme": "four",
+        "certificate_granularity": "cycle",
+        "objective_tolerance": 0,
+        "relative_objective_tolerance": 0,
+        "device": "cuda"
+      },
+      "matched_backends": {
+        "four": {
+          "color_scheme": "four",
+          "backend": "hildreth"
+        },
+        "eight": {
+          "color_scheme": "eight",
+          "backend": "hildreth"
+        },
+        "local_qp": {
+          "color_scheme": "four",
+          "backend": "external_qp"
+        }
+      }
+    }
+  },
+  "sensitivity_grid": {
+    "cohort": "ACDC-TM15",
+    "cases": 15,
+    "maximum_cycles": 8,
+    "lambda_values": [
+      0.02,
+      0.04,
+      0.08
+    ],
+    "lambda_grid_initialization": "held fixed",
+    "epsilon_values": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "epsilon_grid_initialization": "regenerated with internal_floor=epsilon+0.00015; smoothness=0.04; search_margin=0.002",
+    "local_p95_roi": "original epsilon=0.01 violation mask, two six-neighbor dilations; unchanged across settings",
+    "epsilon_0p1_final_certified": 14,
+    "epsilon_0p1_denominator": 15,
+    "epsilon_0p1_continuous_metric_n": 14,
+    "epsilon_0p1_maximum_dual_sweeps": 32000,
+    "epsilon_0p1_runtime_comparable": false
+  },
+  "scope_note": "The 44-case complete/matched benchmark does not include the original SyN21 repair cohort or all anatomical endpoints."
+}
