@@ -1,0 +1,154 @@
+{
+  "description": "Port of the frozen algorithm used in the paper experiments, with package-relative imports and attribution.",
+  "frozen_sources_verified": 117,
+  "ported_modules": 12,
+  "algorithm_definition_count": 56,
+  "all_algorithm_definitions_identical": true,
+  "upstream_evaluator": {
+    "repository": "https://github.com/yihao6/digital_diffeomorphism",
+    "commit": "da59e2dcdbc1024aa3161b4db18f071a0e6cb699",
+    "license": "GPL-3.0"
+  },
+  "files": [
+    {
+      "source_file": "experiments/hypothesis_consensus/audit_colored_affinity_precision.py",
+      "release_file": "src/fourcdip/_core/audit_colored_affinity_precision.py",
+      "original_sha256": "31151fe12f12608e44711ad87a8f2653247a1068b06dcd965fe0f526fa60f8af",
+      "ported_sha256": "69d8d123aa8fc059ffad5e2566e45de2fd6f2d9b55d88b473cb2c42bdcfc430a",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Added explicit GPL upstream stencil provenance comment without changing the module docstring or algorithm.",
+        "Retained ROOT = Path(__file__).absolute().parents[2] because legacy audit main uses ROOT / args.output_dir; no sys.path bootstrap exists in this module."
+      ]
+    },
+    {
+      "source_file": "experiments/hypothesis_consensus/digital_certificate_polish.py",
+      "release_file": "src/fourcdip/_core/digital_certificate_polish.py",
+      "original_sha256": "bd11bdf0660489cbc2534d11a94a54d155ab235f67e7d63b0de2e22e7c3df28d",
+      "ported_sha256": "cfcefd998092680a5d68a864cbfc66684c7d701fc9153d31adb3cd93d54d17aa",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Removed source-root/third-party sys.path bootstrap and its now-unused sys import; no functional ROOT reference existed outside that bootstrap.",
+        "Rebased import from experiments.hypothesis_consensus. -> from .",
+        "Rebased import from jacobian_utils import -> from .jacobian_utils import",
+        "Added explicit GPL upstream stencil provenance comment without changing the module docstring or algorithm."
+      ]
+    },
+    {
+      "source_file": "experiments/hypothesis_consensus/digital_certificate_repair.py",
+      "release_file": "src/fourcdip/_core/digital_certificate_repair.py",
+      "original_sha256": "24dfc2c59efcfd5130fba93e009931cdac75f43e3e7ac1a85186bd95183faff9",
+      "ported_sha256": "44d9ef048b6f4384385c744f92353daccfc9620099e1997bb1f2578b7857f62b",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Removed source-root/third-party sys.path bootstrap and its now-unused sys import; no functional ROOT reference existed outside that bootstrap.",
+        "Rebased import from experiments.hypothesis_consensus. -> from .",
+        "Rebased import from jacobian_utils import -> from .jacobian_utils import",
+        "Rebased import from digital_diffeomorphism. -> from .._vendor.digital_diffeomorphism."
+      ]
+    },
+    {
+      "source_file": "experiments/hypothesis_consensus/log_domain_retraction.py",
+      "release_file": "src/fourcdip/_core/log_domain_retraction.py",
+      "original_sha256": "ed433ca9942c2037f8f7497443bbfdac8b78451d7735abe09bffe6418667634a",
+      "ported_sha256": "41cc2e347908a5df368fc4fc4542779ee8767e1779def9c6282edfe7f1744926",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Removed source-root/third-party sys.path bootstrap and its now-unused sys import; no functional ROOT reference existed outside that bootstrap.",
+        "Rebased import from jacobian_utils import -> from .jacobian_utils import"
+      ]
+    },
+    {
+      "source_file": "experiments/hypothesis_consensus/minimum_distortion_projection.py",
+      "release_file": "src/fourcdip/_core/minimum_distortion_projection.py",
+      "original_sha256": "d6bc8cd8fe1667dce6ed9b21eff8f3a32a9890304cd93173c46300b27b132b1e",
+      "ported_sha256": "d58fc162627636ae4231e37c0b2705628ed006791897df6d483c21e9bc747794",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Removed source-root/third-party sys.path bootstrap and its now-unused sys import; no functional ROOT reference existed outside that bootstrap.",
+        "Rebased import from experiments.hypothesis_consensus. -> from .",
+        "Rebased import from jacobian_utils import -> from .jacobian_utils import"
+      ]
+    },
+    {
+      "source_file": "experiments/hypothesis_consensus/polyhedral_colored_projection.py",
+      "release_file": "src/fourcdip/_core/polyhedral_colored_projection.py",
+      "original_sha256": "e237c0694d94e250767dbaac3c5e1bb11a7255fe5a72128b5cec6ae12a23d85e",
+      "ported_sha256": "10a40c1b17c266e35379a60f02360e285a675d0534735116c3db726a840cd564",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Removed source-root/third-party sys.path bootstrap and its now-unused sys import; no functional ROOT reference existed outside that bootstrap.",
+        "Rebased import from experiments.hypothesis_consensus. -> from ."
+      ]
+    },
+    {
+      "source_file": "jacobian_utils.py",
+      "release_file": "src/fourcdip/_core/jacobian_utils.py",
+      "original_sha256": "763dfca9d1699e8b6d2908764bf26aa23b62c1521ba56d79a6e1d052e707846c",
+      "ported_sha256": "763dfca9d1699e8b6d2908764bf26aa23b62c1521ba56d79a6e1d052e707846c",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Byte-identical copy; no import or bootstrap adjustment required."
+      ]
+    },
+    {
+      "source_file": "third_party/digital_diffeomorphism/digital_diffeomorphism/__init__.py",
+      "release_file": "src/fourcdip/_vendor/digital_diffeomorphism/__init__.py",
+      "original_sha256": "e9ef1d3244aa777690429724891fccd19887a7dd027108b6cc95d7ab4106e312",
+      "ported_sha256": "de9cf79f94f46e6b527372640147a08abf1f8c68883d57c7fb7f5a5f9e194133",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Rebased upstream package imports to package-relative imports; preserved all upstream definitions and existing author notices."
+      ]
+    },
+    {
+      "source_file": "third_party/digital_diffeomorphism/digital_diffeomorphism/core.py",
+      "release_file": "src/fourcdip/_vendor/digital_diffeomorphism/core.py",
+      "original_sha256": "fae37d7e09ddff6eca6b3ff28d366bc2c28f054fda151b55ae896fede30bc144",
+      "ported_sha256": "7ce9636b7f8e731d86d4b94c5d6d6fa8a28a861ed744eb6038bc558aca48d304",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Rebased upstream package imports to package-relative imports; preserved all upstream definitions and existing author notices."
+      ]
+    },
+    {
+      "source_file": "third_party/digital_diffeomorphism/digital_diffeomorphism/jacobian_calculator_torch.py",
+      "release_file": "src/fourcdip/_vendor/digital_diffeomorphism/jacobian_calculator_torch.py",
+      "original_sha256": "0f7574171d2df581dc401a8e9dd71fb6b4140ac97988f2630e6f4080726774ff",
+      "ported_sha256": "d1690e8a21d7ceae768f7625c41254037e2350856489ae61c88cb71b6863a2dd",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Rebased upstream package imports to package-relative imports; preserved all upstream definitions and existing author notices."
+      ]
+    },
+    {
+      "source_file": "third_party/digital_diffeomorphism/digital_diffeomorphism/non_diffeomorphic_measures.py",
+      "release_file": "src/fourcdip/_vendor/digital_diffeomorphism/non_diffeomorphic_measures.py",
+      "original_sha256": "4531509704dca73bab3df6d9a9f51a05863795fb8bc56e31e2c99d05980c0acc",
+      "ported_sha256": "e7ab208ebb6c5afe987c1e1eec3e1bb9ba94040a58a88f9f74c30f1be768880d",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Byte-identical copy; no import or bootstrap adjustment required."
+      ]
+    },
+    {
+      "source_file": "third_party/digital_diffeomorphism/digital_diffeomorphism/utils.py",
+      "release_file": "src/fourcdip/_vendor/digital_diffeomorphism/utils.py",
+      "original_sha256": "d0bbc381682e5a5435d72af7de23edb5dbea7a910f22a3dda6b5aee99c3fcf96",
+      "ported_sha256": "3d63657394813bf77fee4f534ccbbd28528e0bbe354434979ded664e02e84a06",
+      "algorithm_definitions_identical": true,
+      "changes": [
+        "Byte-identical copy; no import or bootstrap adjustment required."
+      ]
+    }
+  ],
+  "public_interface_changes": [
+    "Explicit paper defaults",
+    "Array-only initialization and optional free-vector interface",
+    "CPU/CUDA selection",
+    "Certified-input no-op handling",
+    "Serialization followed by two evaluator checks"
+  ],
+  "public_release_modification_date": "2026-12-06",
+  "line_endings": "LF in the public distribution"
+}
